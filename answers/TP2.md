@@ -1,0 +1,1 @@
+Q1 : Non, les noms des tickets ne sont généralement pas les mêmes, car Laravel utilise Faker pour générer des données fictives et aléatoires à chaque exécution du seeder.
