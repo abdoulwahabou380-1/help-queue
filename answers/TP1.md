@@ -27,3 +27,12 @@ Elles permettent d'enregistrer respectivement la date de création et la date de
    Q6:  Error  Class "Ticket" not found.
 
    Q7 : Mon ticket porte le numéro 4, car les tickets sont classés par ordre chronologique de création grâce à orderBy('created_at'). La variable $loop->iteration permet de numéroter automatiquement chaque ticket dans la liste. Mon ticket étant le dernier créé, il apparaît en quatrième position.
+
+   BONUS : L'adresse /tickets/999 renvoie une erreur 404 (Not Found), car aucun ticket portant l'identifiant 999 n'existe dans la base de données. Laravel utilise le mécanisme Route Model Binding pour rechercher automatiquement le ticket correspondant à l'identifiant fourni.
+
+   Question de fin de tp : 
+   1. Lorsque l'on ouvre `/tickets`, la requête passe d'abord par `routes/web.php`, qui appelle la méthode `index()` du fichier `TicketController.php`. Le contrôleur utilise ensuite le modèle `Ticket.php` pour récupérer les tickets dans la base de données SQLite. Enfin, il transmet les données à la vue `tickets/index.blade.php`, qui utilise le layout `layouts/app.blade.php` pour afficher la page dans le navigateur.
+
+   2. Une migration permet de créer, modifier ou supprimer des tables dans une base de données à partir du code. Elle est préférable à une création manuelle, car elle permet de versionner, automatiser et reproduire la structure de la base de données sur plusieurs ordinateurs.
+
+3.  Laravel protège les modèles contre l'affectation massive non autorisée (Mass Assignment). Sans $fillable, les champs ne sont pas autorisés à être renseignés par la méthode create()L'ajout de $fillable permet d'autoriser explicitement les champs name, topic et description. 

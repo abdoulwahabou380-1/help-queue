@@ -11,3 +11,4 @@ Route::get('/hello/{name}', function (string $name) {
 return view('hello', ['name' => $name]);
 });
 Route::get('/tickets', [TicketController::class, 'index']);
+Route::get('/tickets/{ticket}', [TicketController::class, 'show']);
