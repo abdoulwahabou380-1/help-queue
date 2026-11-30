@@ -13,4 +13,4 @@ Route d'accueil : Route::get('/', function () {
 
    Q2 : Le code d'erreur obtenu est 404 (Not Found), car la route /helo n'est pas définie dans le fichier routes/web.php. Seule la route /hello existe. Laravel ne trouve donc aucune route correspondant à cette adresse.
 
-   
+   Q3: L'adresse /hello/a/b ne fonctionne pas et renvoie une erreur 404 (Not Found), car la route /hello/{name} accepte un seul segment après /hello, alors que l'adresse /hello/a/b en contient deux (a et b). Elle ne correspond donc à aucune route définie.
