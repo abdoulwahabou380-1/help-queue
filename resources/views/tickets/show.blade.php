@@ -1,19 +1,15 @@
 @extends('layouts.app')
 
-@section('title', 'Ticket details')
+@section('title', $ticket->name)
 
 @section('content')
-    <h1>Ticket details</h1>
+    <h1>{{ $ticket->name }}</h1>
 
-    <article class="ticket">
-        <p><strong>Name:</strong> {{ $ticket->name }}</p>
+    <p><span class="topic">{{ $ticket->topic }}</span> · {{ $ticket->status }}</p>
 
-        <p><strong>Topic:</strong> {{ $ticket->topic }}</p>
+    <p>{{ $ticket->description ?? 'No description.' }}</p>
 
-        <p><strong>Description:</strong> {{ $ticket->description }}</p>
+    <p>Asked {{ $ticket->created_at->diffForHumans() }}</p>
 
-        <p><strong>Date:</strong> {{ $ticket->created_at->diffForHumans() }}</p>
-    </article>
-
-    <a href="/tickets">Back to queue</a>
-@endsection
+    <p><a href="{{ route('tickets.index') }}">← Back to the queue</a></p>
+@endsection 
