@@ -10,5 +10,5 @@ Route::get('/hello', function () {
     return 'Hello from Laravel!';
 });
 Route::get('/hello/{name}', function (string $name) {
-return "Hello $name!";
+return view('hello', ['name' => $name]);
 });
