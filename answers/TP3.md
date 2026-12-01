@@ -16,3 +16,11 @@ Le symbole ? represente le parametre waiting.
 
 Il y a LK personnes devant moi.
 Ce nombre correspond aux tickets en attente ayant un identifiant inferieur au mien.
+
+## Question 4
+
+Les badges affichent maintenant un objet JSON contenant les informations du sujet.
+
+Cela est du au fait que $ticket->topic retourne un objet Topic et non une chaine de caracteres.
+
+Pour afficher uniquement le nom, il faut utiliser $ticket->topic->name.
