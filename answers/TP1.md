@@ -23,8 +23,7 @@ Les colonnes created_at et updated_at sont générées automatiquement par Larav
 $table->timestamps();
 
 Elles permettent d'enregistrer respectivement la date de création et la date de dernière modification d'un ticket.
-
-   Q6:  Error  Class "Ticket" not found.
+Q6 : MassAssignmentException. Laravel refuse l'affectation massive des champs qui ne sont pas autorises dans $fillable.
 
    Q7 : Mon ticket porte le numéro 4, car les tickets sont classés par ordre chronologique de création grâce à orderBy('created_at'). La variable $loop->iteration permet de numéroter automatiquement chaque ticket dans la liste. Mon ticket étant le dernier créé, il apparaît en quatrième position.
 

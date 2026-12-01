@@ -1,20 +1,21 @@
 
-## Question 1
+ Q1
 
-The selected status is invalid.
+The selected status is invalid. Laravel refuse sleeping car cette valeur ne figure pas dans les statuts autorises par Ticket::STATUSES.
 
-Laravel refuse sleeping car cette valeur ne figure pas dans les statuts autorises par Ticket::STATUSES.
-
-## Question 2
-
+Q2
 Le scope waiting() selectionne les tickets dont le statut
 est waiting et les classe par identifiant croissant.
 Le symbole ? represente le parametre waiting.
+Requete SQL produite avec SQLite :
 
+select * from "tickets" where "status" = ? order by "id" asc
 
-## Question 3
+Le parametre ? correspond a waiting.
 
-Il y a LK personnes devant moi.
+ Q3
+
+Nombre observe lors du test initial : non renseigne.
 Ce nombre correspond aux tickets en attente ayant un identifiant inferieur au mien.
 
 ## Question 4
@@ -44,6 +45,10 @@ La liste JSON contient 8 elements.
 L'objet topic contient les champs id, name, created_at et updated_at.
 
 Un programme Python ou une application mobile pourrait exploiter ces donnees JSON.
+
+## Question 8
+
+Le test du projet du voisin reste a effectuer.
 
 # Questions de fin du TP3
 

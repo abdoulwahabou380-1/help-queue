@@ -1,7 +1,17 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('content')
     <h1>Help queue</h1>
+    <p>
+        <a href="{{ route('tickets.index') }}">All</a>
+
+        @foreach ($topics as $topic)
+            <a href="{{ route('tickets.index', ['topic' => $topic->name]) }}">
+                {{ $topic->name }}
+            </a>
+        @endforeach
+    </p>
+
 
     <h2>Being helped</h2>
     @forelse ($helping as $ticket)

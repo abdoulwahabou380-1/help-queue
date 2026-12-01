@@ -2,34 +2,53 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Topic;
-
 use App\Models\Ticket;
+use App\Models\Topic;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class TicketController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        $topic = $request->query('topic');
+
+        $helping = Ticket::with('topic')->helping();
+        $waiting = Ticket::with('topic')->waiting();
+
+        if ($topic) {
+            $helping->whereHas('topic', fn ($q) =>
+                $q->where('name', $topic));
+
+            $waiting->whereHas('topic', fn ($q) =>
+                $q->where('name', $topic));
+        }
+
         return view('tickets.index', [
-            'helping' => Ticket::with('topic')->helping()->get(),
-            'waiting' => Ticket::with('topic')->waiting()->get(),
+            'helping' => $helping->get(),
+            'waiting' => $waiting->get(),
             'doneCount' => Ticket::where('status', 'done')->count(),
+            'topics' => Topic::orderBy('name')->get(),
         ]);
     }
 
     public function show(Ticket $ticket)
     {
-        $ahead = Ticket::waiting()->where('id', '<', $ticket->id)->count();
+        $ahead = Ticket::waiting()
+            ->where('id', '<', $ticket->id)
+            ->count();
 
-        return view('tickets.show', ['ticket' => $ticket, 'ahead' => $ahead]);
+        return view('tickets.show', [
+            'ticket' => $ticket,
+            'ahead' => $ahead,
+        ]);
     }
 
     public function create()
     {
         return view('tickets.create', [
-            'topics' => Topic::withCount('tickets')->orderBy('name')->get()
+            'topics' => Topic::withCount('tickets')
+                ->orderBy('name')->get(),
         ]);
     }
 
@@ -45,19 +64,6 @@ class TicketController extends Controller
 
         return redirect()->route('tickets.index')
             ->with('message', 'You are in the queue!');
-            public function destroy(Ticket $ticket)
-{
-    $ticket->delete();
-
-    return redirect()->route('tickets.index')
-        ->with('message', 'Ticket removed.');
-}
-    }
-
-    public function destroy(Ticket $ticket)
-    {
-        $ticket->delete();
-        return redirect()->route('tickets.index')->with('message', 'Ticket removed.');
     }
 
     public function update(Request $request, Ticket $ticket)
@@ -73,4 +79,11 @@ class TicketController extends Controller
             ->with('message', 'Status updated.');
     }
 
+    public function destroy(Ticket $ticket)
+    {
+        $ticket->delete();
+
+        return redirect()->route('tickets.index')
+            ->with('message', 'Ticket removed.');
+    }
 }

@@ -11,7 +11,7 @@ value="{{ old('name') }}"
 La fonction old() permet de récupérer les données précédemment saisies, évitant ainsi à l'utilisateur de les saisir à nouveau.
 
 Q6 : Il faut toujours valider les données côté serveur, car un utilisateur peut modifier le code HTML du formulaire ou contourner la validation du navigateur. Dans notre cas, la règle :
-Rule::in(Ticket::TOPICS vérifie que le sujet appartient à la liste des sujets autorisés et rejette la valeur Cooking. La validation côté serveur garantit donc la sécurité et l'intégrité des données enregistrées.
+Rule::in(Ticket::TOPICS) vérifie que le sujet appartient à la liste des sujets autorisés et rejette la valeur Cooking. La validation côté serveur garantit donc la sécurité et l'intégrité des données enregistrées.
 
 Q7 : 
 - _token : contient le jeton CSRF qui protege contre les attaques CSRF.
@@ -30,3 +30,24 @@ Laravel interpretait create comme un identifiant de ticket dans la route /ticket
 
 Q3
 La validation cote serveur est indispensable car un utilisateur peut modifier le formulaire HTML ou contourner les restrictions du navigateur. Elle garantit la securite et l'integrite des donnees.
+
+## Exercice 7 - Comparaison des routes
+
+Reconstitution des routes attendues avant regroupement :
+
+GET|HEAD  tickets           tickets.index
+GET|HEAD  tickets/create    tickets.create
+POST      tickets           tickets.store
+GET|HEAD  tickets/{ticket}  tickets.show
+DELETE    tickets/{ticket}  tickets.destroy
+
+Routes attendues apres regroupement avec Route::resource :
+
+GET|HEAD  tickets           tickets.index
+GET|HEAD  tickets/create    tickets.create
+POST      tickets           tickets.store
+GET|HEAD  tickets/{ticket}  tickets.show
+DELETE    tickets/{ticket}  tickets.destroy
+
+Les routes restent fonctionnellement identiques.
+Seule leur declaration est simplifiee.
