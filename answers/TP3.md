@@ -44,3 +44,21 @@ La liste JSON contient 8 elements.
 L'objet topic contient les champs id, name, created_at et updated_at.
 
 Un programme Python ou une application mobile pourrait exploiter ces donnees JSON.
+
+# Questions de fin du TP3
+
+## Question 1
+
+Ticket::waiting() selectionne les tickets en attente et les classe par identifiant croissant.
+
+Un scope permet de reutiliser une requete sans repeter le meme code.
+
+## Question 2
+
+La table tickets contient la colonne topic_id car chaque ticket appartient a un sujet.
+
+Un sujet peut posseder plusieurs tickets : relation One-to-Many.
+
+## Question 3
+
+Une application mobile, un programme Python ou Postman peut exploiter les donnees JSON de /queue.json.

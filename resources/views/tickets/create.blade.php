@@ -22,7 +22,7 @@
 
                 @foreach ($topics as $topic)
                     <option value="{{ $topic->id }}" @selected(old('topic_id') == $topic->id)>
-                        {{ $topic->name }}
+                        {{ $topic->name }} ({{ $topic->tickets_count }})
                     </option>
                 @endforeach
             </select>
