@@ -32,3 +32,7 @@ The selected topic id is invalid.
 Cette erreur est produite par la regle exists:topics,id.
 Elle verifie que le sujet selectionne existe dans la table topics.
 La valeur 99 est refusee car elle ne correspond a aucun sujet.
+
+## Question 6
+Le sujet Git contient 3 tickets.
+Ces tickets sont recuperes grace a la relation hasMany().
