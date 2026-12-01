@@ -11,3 +11,8 @@ Le scope waiting() selectionne les tickets dont le statut
 est waiting et les classe par identifiant croissant.
 Le symbole ? represente le parametre waiting.
 
+
+## Question 3
+
+Il y a LK personnes devant moi.
+Ce nombre correspond aux tickets en attente ayant un identifiant inferieur au mien.
