@@ -8,11 +8,18 @@ use Illuminate\Validation\Rule;
 
 class TicketController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $tickets = Ticket::orderBy('created_at')->get();
+        $topic = $request->query('topic');
+        $query = Ticket::query();
 
-        return view('tickets.index', ['tickets' => $tickets]);
+        if ($topic) {
+            $query->where('topic', $topic);
+        }
+
+        $tickets = $query->orderBy('id')->get();
+
+        return view('tickets.index', compact('tickets'));
     }
 
     public function show(Ticket $ticket)
@@ -52,3 +59,4 @@ class TicketController extends Controller
         return redirect()->route('tickets.index')->with('message', 'Ticket removed.');
     }
 }
+

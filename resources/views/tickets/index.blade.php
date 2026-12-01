@@ -1,8 +1,18 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Queue')
 
 @section('content')
+<div>
+    <a href="{{ route('tickets.index') }}">All</a>
+
+    @foreach (\App\Models\Ticket::TOPICS as $topic)
+        <a href="{{ route('tickets.index', ['topic' => $topic]) }}">
+            {{ $topic }}
+        </a>
+    @endforeach
+</div>
+
     <h1>Help queue</h1>
     <p>{{ $tickets->count() }} waiting</p>
 
