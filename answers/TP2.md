@@ -12,3 +12,7 @@ La fonction old() permet de récupérer les données précédemment saisies, év
 
 Q6 : Il faut toujours valider les données côté serveur, car un utilisateur peut modifier le code HTML du formulaire ou contourner la validation du navigateur. Dans notre cas, la règle :
 Rule::in(Ticket::TOPICS vérifie que le sujet appartient à la liste des sujets autorisés et rejette la valeur Cooking. La validation côté serveur garantit donc la sécurité et l'intégrité des données enregistrées.
+## Question 7
+
+- _token : contient le jeton CSRF qui protege contre les attaques CSRF.
+- _method : contient DELETE et permet a Laravel d'interpreter la requete POST comme une requete DELETE.
