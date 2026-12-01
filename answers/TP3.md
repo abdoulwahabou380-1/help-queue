@@ -36,3 +36,11 @@ La valeur 99 est refusee car elle ne correspond a aucun sujet.
 ## Question 6
 Le sujet Git contient 3 tickets.
 Ces tickets sont recuperes grace a la relation hasMany().
+
+## Question 7
+
+La liste JSON contient 8 elements.
+
+L'objet topic contient les champs id, name, created_at et updated_at.
+
+Un programme Python ou une application mobile pourrait exploiter ces donnees JSON.
