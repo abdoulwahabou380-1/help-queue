@@ -12,7 +12,67 @@ La fonction old() permet de rÃ©cupÃ©rer les donnÃ©es prÃ©cÃ©demment saisies, Ã©v
 
 Q6 : Il faut toujours valider les donnÃ©es cÃ´tÃ© serveur, car un utilisateur peut modifier le code HTML du formulaire ou contourner la validation du navigateur. Dans notre cas, la rÃ¨gle :
 Rule::in(Ticket::TOPICS vÃ©rifie que le sujet appartient Ã  la liste des sujets autorisÃ©s et rejette la valeur Cooking. La validation cÃ´tÃ© serveur garantit donc la sÃ©curitÃ© et l'intÃ©gritÃ© des donnÃ©es enregistrÃ©es.
-## Question 7
 
+Q7 : 
 - _token : contient le jeton CSRF qui protege contre les attaques CSRF.
 - _method : contient DELETE et permet a Laravel d'interpreter la requete POST comme une requete DELETE.
+
+## Routes avant regroupement
+
+   ParseError 
+
+  syntax error, unexpected token "public"
+
+  at app\Http\Controllers\TicketController.php:40
+     36Ôûò         Ticket::create($validated);
+     37Ôûò 
+     38Ôûò         return redirect()->route('tickets.index')
+     39Ôûò             ->with('message', 'You are in the queue!');
+  Ô×£  40Ôûò             public function destroy(Ticket $ticket)
+     41Ôûò {
+     42Ôûò     $ticket->delete();
+     43Ôûò 
+     44Ôûò     return redirect()->route('tickets.index')
+
+      [2m+1 vendor frames [22m
+
+  2   [internal]:0
+      Composer\Autoload\ClassLoader::loadClass("App\Http\Controllers\TicketController")
+
+  3   vendor\laravel\framework\src\Illuminate\Routing\Route.php:1182
+      ReflectionClass::__construct("App\Http\Controllers\TicketController")
+
+
+
+## Routes apres regroupement
+
+   ParseError 
+
+  syntax error, unexpected token "public"
+
+  at app\Http\Controllers\TicketController.php:40
+     36?         Ticket::create($validated);
+     37? 
+     38?         return redirect()->route('tickets.index')
+     39?             ->with('message', 'You are in the queue!');
+  ?  40?             public function destroy(Ticket $ticket)
+     41? {
+     42?     $ticket->delete();
+     43? 
+     44?     return redirect()->route('tickets.index')
+
+      [2m+1 vendor frames [22m
+
+  2   [internal]:0
+      Composer\Autoload\ClassLoader::loadClass("App\Http\Controllers\TicketController")
+
+  3   vendor\laravel\framework\src\Illuminate\Routing\Route.php:1182
+      ReflectionClass::__construct("App\Http\Controllers\TicketController")
+
+
+
+## Question 8
+
+Les cinq routes conservent les memes URI, methodes HTTP, noms et actions. Seule leur declaration change.
+
+Route::resource fonctionne car le controleur respecte les conventions REST de Laravel : index, create, store, show et destroy.
