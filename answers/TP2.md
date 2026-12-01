@@ -20,16 +20,13 @@ Q7 :
 Q8 : Les cinq routes conservent les mêmes URI, méthodes HTTP, noms et actions. Seule leur déclaration dans web.php change : cinq routes sont remplacées par une seule déclaration Route::resource.
 Cette dernière fonctionne sans modification du contrôleur, car les méthodes index, create, store, show et destroy respectent les conventions REST de LaraveL
 
-# Questions de fin de TP2
+Questions de fin de TP2
 
-## Question 1
-
+ Q1 : 
 Laravel interpretait create comme un identifiant de ticket dans la route /tickets/{ticket}. Aucun ticket correspondant ne pouvait etre trouve, ce qui provoquait une erreur 404.
 
-## Question 2
-
+ Q2
 @csrf protege contre les attaques CSRF (Cross-Site Request Forgery). Sans ce jeton, Laravel renvoie normalement une erreur 419 - Page Expired.
 
-## Question 3
-
+Q3
 La validation cote serveur est indispensable car un utilisateur peut modifier le formulaire HTML ou contourner les restrictions du navigateur. Elle garantit la securite et l'integrite des donnees.
