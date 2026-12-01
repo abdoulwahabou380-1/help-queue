@@ -6,4 +6,9 @@ Q3 : Laravel renvoie une erreur 404, car les routes sont examinées de haut en b
 
 Q4 : Sans @csrf, Laravel renvoie une erreur 419 (Page Expired). Le jeton CSRF protège l'application contre les attaques de type Cross-Site Request Forgery (falsification de requête intersites), qui consistent à faire exécuter une action non autorisée à un utilisateur à son insu.
 
-Q5 : 
+Q5 : Le nom précédemment saisi reste affiché dans le formulaire malgré l'erreur de validation.La partie de la vue responsable est :
+value="{{ old('name') }}"
+La fonction old() permet de récupérer les données précédemment saisies, évitant ainsi à l'utilisateur de les saisir à nouveau.
+
+Q6 : Il faut toujours valider les données côté serveur, car un utilisateur peut modifier le code HTML du formulaire ou contourner la validation du navigateur. Dans notre cas, la règle :
+Rule::in(Ticket::TOPICS vérifie que le sujet appartient à la liste des sujets autorisés et rejette la valeur Cooking. La validation côté serveur garantit donc la sécurité et l'intégrité des données enregistrées.
