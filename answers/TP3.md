@@ -15,7 +15,7 @@ Le parametre ? correspond a waiting.
 
  Q3
 
-Nombre observe lors du test initial : non renseigne.
+Lors du nouveau test, il y a 8 personnes devant moi.
 Ce nombre correspond aux tickets en attente ayant un identifiant inferieur au mien.
 
 ## Question 4
@@ -48,7 +48,7 @@ Un programme Python ou une application mobile pourrait exploiter ces donnees JSO
 
 ## Question 8
 
-Le test du projet du voisin reste a effectuer.
+Oui, le projet de mon voisin a demarre correctement apres avoir suivi les instructions de son README. Aucune etape ne manquait.
 
 # Questions de fin du TP3
 
