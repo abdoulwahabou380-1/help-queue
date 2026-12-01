@@ -1,24 +1,24 @@
-Q1 : Non, les noms des tickets ne sont g�n�ralement pas les m�mes, car Laravel utilise Faker pour g�n�rer des donn�es fictives et al�atoires � chaque ex�cution du seeder. 
+Q1 : Non, les noms des tickets ne sont généralement pas les mêmes, car Laravel utilise Faker pour générer des données fictives et aléatoires à chaque exécution du seeder. 
 
-Q2 : L'adresse /tickets/999 renvoie une erreur 404 (Not Found), car aucun ticket ne poss�de l'identifiant 999. C'est le m�canisme Route Model Binding de Laravel, d�clench� par le param�tre Ticket $ticket de la m�thode show(), qui recherche automatiquement le ticket dans la base de donn�es. 
+Q2 : L'adresse /tickets/999 renvoie une erreur 404 (Not Found), car aucun ticket ne possède l'identifiant 999. C'est le mécanisme Route Model Binding de Laravel, déclenché par le paramètre Ticket $ticket de la méthode show(), qui recherche automatiquement le ticket dans la base de données. 
 
-Q3 : Laravel renvoie une erreur 404, car les routes sont examin�es de haut en bas. La route /tickets/{ticket} �tant plac�e avant /tickets/create, Laravel interpr�te create comme l'identifiant d'un ticket. Aucun ticket ne correspondant � cet identifiant, Laravel renvoie une erreur 404. 
+Q3 : Laravel renvoie une erreur 404, car les routes sont examinées de haut en bas. La route /tickets/{ticket} étant placée avant /tickets/create, Laravel interprète create comme l'identifiant d'un ticket. Aucun ticket ne correspondant à cet identifiant, Laravel renvoie une erreur 404. 
 
-Q4 : Sans @csrf, Laravel renvoie une erreur 419 (Page Expired). Le jeton CSRF prot�ge l'application contre les attaques de type Cross-Site Request Forgery (falsification de requ�te intersites), qui consistent � faire ex�cuter une action non autoris�e � un utilisateur � son insu.
+Q4 : Sans @csrf, Laravel renvoie une erreur 419 (Page Expired). Le jeton CSRF protège l'application contre les attaques de type Cross-Site Request Forgery (falsification de requête intersites), qui consistent à faire exécuter une action non autorisée à un utilisateur à son insu.
 
-Q5 : Le nom pr�c�demment saisi reste affich� dans le formulaire malgr� l'erreur de validation.La partie de la vue responsable est :
+Q5 : Le nom précédemment saisi reste affiché dans le formulaire malgré l'erreur de validation.La partie de la vue responsable est :
 value="{{ old('name') }}"
-La fonction old() permet de r�cup�rer les donn�es pr�c�demment saisies, �vitant ainsi � l'utilisateur de les saisir � nouveau.
+La fonction old() permet de récupérer les données précédemment saisies, évitant ainsi à l'utilisateur de les saisir à nouveau.
 
-Q6 : Il faut toujours valider les donn�es c�t� serveur, car un utilisateur peut modifier le code HTML du formulaire ou contourner la validation du navigateur. Dans notre cas, la r�gle :
-Rule::in(Ticket::TOPICS) v�rifie que le sujet appartient � la liste des sujets autoris�s et rejette la valeur Cooking. La validation c�t� serveur garantit donc la s�curit� et l'int�grit� des donn�es enregistr�es.
+Q6 : Il faut toujours valider les données côté serveur, car un utilisateur peut modifier le code HTML du formulaire ou contourner la validation du navigateur. Dans notre cas, la règle :
+Rule::in(Ticket::TOPICS) vérifie que le sujet appartient à la liste des sujets autorisés et rejette la valeur Cooking. La validation côté serveur garantit donc la sécurité et l'intégrité des données enregistrées.
 
 Q7 : 
 - _token : contient le jeton CSRF qui protege contre les attaques CSRF.
 - _method : contient DELETE et permet a Laravel d'interpreter la requete POST comme une requete DELETE.
 
-Q8 : Les cinq routes conservent les m�mes URI, m�thodes HTTP, noms et actions. Seule leur d�claration dans web.php change : cinq routes sont remplac�es par une seule d�claration Route::resource.
-Cette derni�re fonctionne sans modification du contr�leur, car les m�thodes index, create, store, show et destroy respectent les conventions REST de LaraveL
+Q8 : Les cinq routes conservent les mêmes URI, méthodes HTTP, noms et actions. Seule leur déclaration dans web.php change : cinq routes sont remplacées par une seule déclaration Route::resource.
+Cette dernière fonctionne sans modification du contrôleur, car les méthodes index, create, store, show et destroy respectent les conventions REST de LaraveL
 
 Questions de fin de TP2
 
@@ -51,6 +51,7 @@ DELETE    tickets/{ticket}  tickets.destroy
 
 Les routes restent fonctionnellement identiques.
 Seule leur declaration est simplifiee.
+
 ## Verification historique des routes
 
 ### Avant regroupement - TP2-CP6
